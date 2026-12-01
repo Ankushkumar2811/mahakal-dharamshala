@@ -1,4 +1,4 @@
-﻿{
+{
   "functions": { "api/index.mjs": { "includeFiles": "site-source/home.html" } },
   "rewrites": [ { "source": "/", "destination": "/api/index" }, { "source": "/index.html", "destination": "/api/index" } ]
 }
