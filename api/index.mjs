@@ -1,8 +1,2 @@
-﻿import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-const home = readFileSync(join(process.cwd(), 'site-source', 'home.html'), 'utf8');
-export default function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  return res.end(home);
-}
+﻿const maintenance = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Under Maintenance | Mahakal Dharamshala Ujjain</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#002b20;color:#fff;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}.card{max-width:580px;padding:38px 28px;border:1px solid #c99b38;border-radius:20px;background:#00382a;box-shadow:0 18px 60px #0003}img{width:min(100%,330px);height:auto}h1{font:700 clamp(28px,6vw,42px)/1.2 Georgia,serif;color:#f8c758}p{color:#e1ede5}small{color:#b9cdc1}</style></head><body><main class="card"><img src="/assets/logo-horizontal.png" alt="Mahakal Dharamshala Ujjain"><h1>Website Under Maintenance</h1><p>We are currently updating our website. Please check back later.</p><small>Mahakal Dharamshala, Ujjain</small></main></body></html>`;
+export default function handler(req,res){res.statusCode=503;res.setHeader('Cache-Control','no-store, max-age=0');res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('X-Robots-Tag','noindex');return res.end(maintenance)}
